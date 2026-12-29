@@ -1,0 +1,1 @@
+CREATE TABLE tickets(ticket_id INTEGER PRIMARY KEY, opened TEXT NOT NULL, team TEXT NOT NULL, priority TEXT NOT NULL, resolution_hours REAL NOT NULL CHECK(resolution_hours>=0), target_hours REAL NOT NULL CHECK(target_hours>0));

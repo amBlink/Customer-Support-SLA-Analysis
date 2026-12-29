@@ -1,0 +1,1 @@
+SELECT team, COUNT(*) AS tickets, ROUND(AVG(resolution_hours),2) AS avg_hours, SUM(CASE WHEN resolution_hours<=target_hours THEN 1 ELSE 0 END) AS met, ROUND(100.0*AVG(CASE WHEN resolution_hours<=target_hours THEN 1.0 ELSE 0 END),2) AS sla_pct FROM tickets GROUP BY team ORDER BY sla_pct;
